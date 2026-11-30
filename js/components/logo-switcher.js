@@ -1,6 +1,6 @@
 // Logo switcher — a floating picker for previewing the MEXAM logo
 // directions in assets/logo/. Any <img data-logo-slot="..."> shows that file
-// of the chosen logo (slots: mark, mark-dark, lockup, lockup-dark, icon), and
+// of the chosen logo (slots: mark, mark-dark, lockup, lockup-dark, wordmark, icon), and
 // the favicon follows along. The choice is remembered in localStorage and can
 // be shared as a link with ?logo=<id> (e.g. ?logo=refresh).
 // To remove it, delete this script, its CSS file and their tags in index.html;

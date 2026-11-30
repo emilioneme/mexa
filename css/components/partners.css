@@ -1,19 +1,20 @@
+/* Sits directly above the footer on the same background, so the two
+   read as one block. The label is small and goes under the logos. */
 .partners {
-  background: var(--surface);
+  background: var(--bg);
   color: var(--text);
-  border-block: 1px solid var(--border);
-  padding: var(--space-xl) 0;
+  padding: var(--space-lg) 0 var(--space-md);
   overflow: hidden;
 }
 
-.partners__header {
+.partners__label {
+  margin: var(--space-xs) 0 0;
   text-align: center;
-  margin-bottom: var(--space-lg);
-}
-
-.partners__header h2 {
-  font-size: var(--fs-xl);
-  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .partners__marquee {

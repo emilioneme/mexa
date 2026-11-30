@@ -1,7 +1,6 @@
 .site-footer {
   background: var(--bg);
   color: var(--text);
-  border-top: 1px solid var(--border);
   padding: var(--space-lg) 0 var(--space-md);
 }
 

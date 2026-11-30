@@ -1,5 +1,5 @@
 // Logo directions available in the logo switcher. "id" must match a folder
-// in assets/logo/ (each holds mark, mark-dark, lockup, lockup-dark and icon
+// in assets/logo/ (each holds mark, mark-dark, lockup, lockup-dark, wordmark and icon
 // SVGs). MEXAM_DEFAULT_LOGO is the one visitors see before they pick another
 // — change it here to swap the site's logo.
 window.MEXAM_DEFAULT_LOGO = "signature-ring";

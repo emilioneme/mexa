@@ -18,7 +18,7 @@
         ? `href="${brand.website}" target="_blank" rel="noopener noreferrer"`
         : "";
       return `
-        <${tag} class="brand-item" data-parallax data-speed="0.06" data-fallback-letter="${initial}" ${linkAttrs}>
+        <${tag} class="brand-item" data-fallback-letter="${initial}" ${linkAttrs}>
           <img src="${image}" alt="${brand.name}" />
           <div class="brand-item__overlay">
             <h3>${brand.name}</h3>
