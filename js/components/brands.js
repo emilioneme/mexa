@@ -18,15 +18,23 @@
         ? `href="${brand.website}" target="_blank" rel="noopener noreferrer"`
         : "";
       const desc = brand.description ? `<p class="brand__desc">${brand.description}</p>` : "";
+      const c = brand.colors || {};
+      const style = [
+        c.bg && `--row-bg: ${c.bg}`,
+        c.text && `--row-text: ${c.text}`,
+        c.accent && `--row-accent: ${c.accent}`,
+      ].filter(Boolean).join("; ");
       return `
-        <article class="brand">
-          <${tag} class="brand__media" data-fallback-letter="${initial}" ${linkAttrs} aria-label="${brand.name}">
-            <img src="${image}" alt="" />
-          </${tag}>
-          <div class="brand__info">
-            <h3>${brand.name}</h3>
-            <p class="brand__tag">${brand.tag}</p>
-            ${desc}
+        <article class="brand" style="${style}">
+          <div class="container brand__inner">
+            <${tag} class="brand__media" data-fallback-letter="${initial}" ${linkAttrs} aria-label="${brand.name}">
+              <img src="${image}" alt="" />
+            </${tag}>
+            <div class="brand__info">
+              <h3>${brand.name}</h3>
+              <p class="brand__tag">${brand.tag}</p>
+              ${desc}
+            </div>
           </div>
         </article>`;
     }).join("");

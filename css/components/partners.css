@@ -1,9 +1,9 @@
-/* A slim strip right under the hero. Small title on top, logos below. */
+/* Sits directly above the footer on the same background, so the two
+   read as one block. Small title above the logos. */
 .partners {
   background: var(--bg);
   color: var(--text);
-  padding: var(--space-sm) 0 var(--space-xs);
-  border-block: 1px solid var(--border);
+  padding: var(--space-lg) 0 0;
   overflow: hidden;
 }
 
