@@ -10,8 +10,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: 1.6;
@@ -55,45 +55,49 @@ h1, h2, h3, h4 {
   font-weight: 600;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--accent-light);
+  color: var(--brand-text);
   margin-bottom: var(--space-sm);
 }
 
+/* Buttons — see the Button component in the MEXAM Design System */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.9rem 2rem;
-  border: 2px solid var(--text-primary);
-  border-radius: 999px;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 48px;
+  padding: 0 1.75rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: var(--fs-sm);
+  line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: transparent;
-  color: var(--text-primary);
+  white-space: nowrap;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), transform var(--transition);
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
 }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--focus); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; transform: none; }
 
-.btn:hover {
-  background: var(--text-primary);
-  color: var(--text-on-light);
-  transform: translateY(-2px);
-}
+.btn--primary { background: var(--brand-ink); color: var(--bg); }
+.btn--primary:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
 
-.btn--solid {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--color-black);
-}
+.btn--accent { background: var(--accent); color: var(--on-accent); }
+.btn--accent:hover:not(:disabled) { background: var(--accent-hover); }
 
-.btn--solid:hover {
-  background: var(--accent-light);
-  border-color: var(--accent-light);
-  color: var(--color-black);
-}
+.btn--secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
+.btn--secondary:hover:not(:disabled) { background: var(--brand-ink); border-color: var(--brand-ink); color: var(--bg); }
+
+.btn--ghost { background: transparent; color: var(--text); padding: 0 1rem; }
+.btn--ghost:hover:not(:disabled) { background: #0e9f6e1a; }
+
+.btn--sm { height: 36px; padding: 0 1.1rem; font-size: var(--fs-xs); }
+.btn--lg { height: 56px; padding: 0 2.25rem; }
 
 section {
   position: relative;
@@ -112,18 +116,18 @@ section {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--color-black);
+  background: var(--brand-tint);
+  color: var(--brand-ink);
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-black);
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-green-700);
+  background: var(--border-strong);
   border-radius: 10px;
 }
 

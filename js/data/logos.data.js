@@ -5,8 +5,6 @@
 window.MEXAM_DEFAULT_LOGO = "signature-ring";
 
 window.MEXAM_LOGOS = [
-  { id: "pass-mark",      name: "A · Pass mark" },
-  { id: "crossing",       name: "B · Crossing" },
   { id: "progress-ring",  name: "C · Progress ring" },
   { id: "signature-ring", name: "D · Ring, refined" },
   { id: "crossing-green", name: "E · Crossing in green" },

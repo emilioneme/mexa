@@ -11,10 +11,10 @@
 }
 
 .site-header.is-scrolled {
-  background: rgba(13, 15, 12, 0.85);
+  background: #faf8f2d9;
   backdrop-filter: blur(10px);
   padding-block: 0.85rem;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border);
 }
 
 .site-header .logo {
@@ -46,7 +46,7 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-primary);
+  color: var(--text);
   position: relative;
   padding-bottom: 4px;
 }
@@ -58,7 +58,7 @@
   bottom: 0;
   width: 0;
   height: 2px;
-  background: var(--accent-light);
+  background: var(--accent);
   transition: width var(--transition);
 }
 
@@ -85,7 +85,7 @@
 .nav-toggle span {
   width: 26px;
   height: 2px;
-  background: var(--text-primary);
+  background: var(--text);
 }
 
 @media (max-width: 768px) {
@@ -96,7 +96,7 @@
   .site-header nav {
     position: fixed;
     inset: 0;
-    background: var(--color-black-soft);
+    background: var(--bg);
     display: flex;
     align-items: center;
     justify-content: center;

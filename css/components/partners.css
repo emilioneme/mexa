@@ -1,6 +1,7 @@
 .partners {
-  background: var(--bg-surface);
-  color: var(--text-on-light);
+  background: var(--surface);
+  color: var(--text);
+  border-block: 1px solid var(--border);
   padding: var(--space-xl) 0;
   overflow: hidden;
 }
@@ -10,13 +11,9 @@
   margin-bottom: var(--space-lg);
 }
 
-.partners__header .eyebrow {
-  color: var(--color-green-700);
-}
-
 .partners__header h2 {
   font-size: var(--fs-xl);
-  color: var(--color-black);
+  color: var(--text);
 }
 
 .partners__marquee {
@@ -66,7 +63,7 @@
 
 /* Fallback: big letter block when logo image fails to load */
 .partner-logo.img-fallback {
-  background: var(--color-green-800);
+  background: var(--brand-tint);
   border-radius: var(--radius);
 }
 
@@ -74,7 +71,7 @@
   content: attr(data-fallback);
   font-family: var(--font-display);
   font-size: 3.2rem;
-  color: var(--color-beige);
+  color: var(--brand-ink);
 }
 
 @keyframes marquee {

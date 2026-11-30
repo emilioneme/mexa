@@ -1,28 +1,8 @@
 .brands {
   position: relative;
-  background: radial-gradient(circle at 50% 20%, var(--color-green-800), var(--color-green-900) 70%);
+  background: var(--surface-alt);
   padding: var(--space-xl) 0;
   overflow: hidden;
-  transition: background var(--transition);
-}
-
-.brands.hero--no-shadow {
-  background: var(--color-green-800);
-}
-
-.brands__bg-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.18;
-  background:
-    linear-gradient(180deg, transparent 0%, var(--color-black) 55%),
-    repeating-linear-gradient(120deg, var(--color-green-700) 0px, var(--color-green-700) 2px, transparent 2px, transparent 60px);
-  transition: opacity var(--transition), background var(--transition);
-}
-
-.brands.hero--no-shadow .brands__bg-layer {
-  background: repeating-linear-gradient(120deg, var(--color-green-700) 0px, var(--color-green-700) 2px, transparent 2px, transparent 60px);
 }
 
 .brands .container {
@@ -59,8 +39,10 @@
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--color-green-900);
-  border: 1px solid var(--border-color);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
   isolation: isolate;
   cursor: pointer;
 }
@@ -74,6 +56,11 @@
   transition: transform var(--transition), opacity var(--transition);
 }
 
+.brand-item:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
 .brand-item:hover img {
   transform: scale(1.08);
 }
@@ -83,14 +70,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(160deg, var(--color-green-700), var(--color-green-900));
+  background: var(--brand-tint);
 }
 
 .brand-item.img-fallback::before {
   content: attr(data-fallback);
   font-family: var(--font-display);
   font-size: clamp(6rem, 16vw, 10rem);
-  color: rgba(233, 226, 207, 0.9);
+  color: var(--brand-ink);
   line-height: 1;
 }
 
@@ -99,7 +86,7 @@
   inset: auto 0 0 0;
   z-index: 2;
   padding: var(--space-md);
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+  background: linear-gradient(0deg, #0b2b26e6 0%, transparent 100%);
   transform: translateY(10%);
   opacity: 0;
   transition: opacity var(--transition), transform var(--transition);
@@ -112,11 +99,11 @@
 
 .brand-item__overlay h3 {
   font-size: var(--fs-lg);
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .brand-item__overlay p {
   margin: 0.4rem 0 0;
   font-size: var(--fs-sm);
-  color: var(--text-muted);
+  color: #ffffffd9;
 }

@@ -17,6 +17,6 @@ window.MEXA_PARTNERS = [
     name: "Finca la Isla Mexico",
     image: "assets/partners/finca-la-isla-mexico.png",
     website: "https://fincalaisla.com.mx/",
-    bgColor: "var(--color-green-800)",
+    bgColor: "var(--brand-ink)",
   },
 ];

@@ -76,7 +76,7 @@
       btn.setAttribute("aria-pressed", String(logo.id === current));
       btn.innerHTML = `
         <span class="logo-switcher__preview" aria-hidden="true">
-          <img src="${BASE}${logo.id}/lockup-dark.svg" alt="">
+          <img src="${BASE}${logo.id}/lockup.svg" alt="">
         </span>
         <span class="logo-switcher__name">${logo.name}</span>
       `;

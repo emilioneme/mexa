@@ -19,19 +19,19 @@
   align-items: center;
   gap: 0.55em;
   padding: 0.45em 1.1em 0.45em 0.5em;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: var(--color-black-soft);
-  color: var(--text-primary);
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
   font-weight: 600;
   letter-spacing: 0.04em;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 20px #0b2b261f;
 }
 
 .logo-switcher__toggle:hover {
-  border-color: var(--accent-light);
+  border-color: var(--accent);
 }
 
 .logo-switcher__toggle-icon {
@@ -48,10 +48,10 @@
   max-height: calc(100vh - 6rem);
   overflow-y: auto;
   padding: var(--space-xs);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: var(--color-black-soft);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  background: var(--surface);
+  box-shadow: 0 10px 30px #0b2b2626;
 }
 
 .logo-switcher__panel[hidden] {
@@ -74,13 +74,13 @@
 }
 
 .logo-switcher__option:hover {
-  background: rgba(233, 226, 207, 0.06);
-  color: var(--text-primary);
+  background: var(--surface-alt);
+  color: var(--text);
 }
 
 .logo-switcher__option[aria-pressed="true"] {
-  border-color: var(--accent-light);
-  color: var(--text-primary);
+  border-color: var(--accent);
+  color: var(--text);
   font-weight: 600;
 }
 

@@ -1,6 +1,6 @@
 # MEXAM logos
 
-Nine logo directions, exported from the MEXAM logo design canvas. Each folder holds the same five SVGs. The wordmarks are converted to outlines, so they don't depend on any font:
+Seven logo directions, exported from the MEXAM logo design canvas. Each folder holds the same five SVGs. The wordmarks are converted to outlines, so they don't depend on any font:
 
 | File | Use |
 | --- | --- |
@@ -12,8 +12,6 @@ Nine logo directions, exported from the MEXAM logo design canvas. Each folder ho
 
 | Folder | Direction |
 | --- | --- |
-| `pass-mark` | A · Pass mark |
-| `crossing` | B · Crossing |
 | `progress-ring` | C · Progress ring |
 | `signature-ring` | D · Ring, refined (current default) |
 | `crossing-green` | E · Crossing in green |
@@ -24,6 +22,6 @@ Nine logo directions, exported from the MEXAM logo design canvas. Each folder ho
 
 ## Choosing the logo on the site
 
-The "Logos" button in the bottom-right corner of the site switches between all nine. It works like the theme switcher in `vanilla-brand`: the choice is saved in the browser, and a link with `?logo=<folder>` (for example `?logo=refresh`) opens the site with that logo.
+The "Logos" button in the bottom-right corner of the site switches between all seven. It works like the theme switcher in `vanilla-brand`: the choice is saved in the browser, and a link with `?logo=<folder>` (for example `?logo=refresh`) opens the site with that logo.
 
 To set the logo everyone sees by default, change `MEXAM_DEFAULT_LOGO` in `js/data/logos.data.js`. When you've settled on one, update the `src` in `components/header.html` and `components/footer.html` to match, then remove the switcher's script and CSS tags from `index.html`.

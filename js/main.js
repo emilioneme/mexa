@@ -22,26 +22,6 @@
     document.dispatchEvent(new CustomEvent("mexa:components-loaded"));
   }
 
-  function initHeroShadowToggle() {
-    const hero = document.querySelector(".hero");
-    const brands = document.querySelector(".brands");
-    const toggle = document.querySelector("[data-hero-shadow-toggle]");
-    if (!hero || !toggle) return;
-
-    const targets = [hero, brands].filter(Boolean);
-
-    // Off by default: dark mode starts disabled (sections keep their shadow).
-    targets.forEach((el) => el.classList.remove("hero--no-shadow"));
-    toggle.setAttribute("aria-checked", "false");
-
-    toggle.addEventListener("click", () => {
-      const isOn = toggle.getAttribute("aria-checked") === "true";
-      const next = !isOn;
-      toggle.setAttribute("aria-checked", String(next));
-      targets.forEach((el) => el.classList.toggle("hero--no-shadow", next));
-    });
-  }
-
   function initHeader() {
     const header = document.querySelector(".site-header");
     const toggle = document.querySelector(".nav-toggle");
@@ -113,7 +93,6 @@
 
   document.addEventListener("mexa:components-loaded", () => {
     initHeader();
-    initHeroShadowToggle();
     initReveal();
     applyImageFallbacks();
   });
