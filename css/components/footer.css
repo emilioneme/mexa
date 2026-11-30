@@ -1,5 +1,4 @@
 .site-footer {
-  background: var(--bg);
   color: var(--text);
   padding: var(--space-md) 0 var(--space-md);
 }
