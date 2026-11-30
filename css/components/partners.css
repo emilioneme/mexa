@@ -50,6 +50,14 @@
   padding-bottom: var(--space-sm);
 }
 
+/* Third position: inside the footer, between the link columns and the
+   "All rights reserved" line. It breaks out of the footer's container so
+   the carousel still runs edge to edge. */
+.partners--legal {
+  margin-inline: calc(50% - 50vw);
+  padding: var(--space-md) 0 var(--space-sm);
+}
+
 .partners--top .partners__label {
   margin-bottom: var(--space-xs);
 }
