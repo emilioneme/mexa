@@ -1,4 +1,4 @@
-// Renders the brand showcase grid. Data lives in js/data/brands.data.js.
+// Renders the brand showcase list (Check Out section). Data lives in js/data/brands.data.js.
 // Images are optional — missing/broken images automatically fall back to a
 // big initial letter (handled in main.js). If a brand has a `website`, the
 // whole card links out to it (opens in a new tab).
@@ -17,14 +17,18 @@
       const linkAttrs = brand.website
         ? `href="${brand.website}" target="_blank" rel="noopener noreferrer"`
         : "";
+      const desc = brand.description ? `<p class="brand__desc">${brand.description}</p>` : "";
       return `
-        <${tag} class="brand-item" data-fallback-letter="${initial}" ${linkAttrs}>
-          <img src="${image}" alt="${brand.name}" />
-          <div class="brand-item__overlay">
+        <article class="brand">
+          <${tag} class="brand__media" data-fallback-letter="${initial}" ${linkAttrs} aria-label="${brand.name}">
+            <img src="${image}" alt="" />
+          </${tag}>
+          <div class="brand__info">
             <h3>${brand.name}</h3>
-            <p>${brand.tag}</p>
+            <p class="brand__tag">${brand.tag}</p>
+            ${desc}
           </div>
-        </${tag}>`;
+        </article>`;
     }).join("");
   }
 

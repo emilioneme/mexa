@@ -1,12 +1,6 @@
 .brands {
-  position: relative;
-  background: var(--surface-alt);
+  background: var(--bg);
   padding: var(--space-lg) 0 var(--space-xl);
-}
-
-.brands .container {
-  position: relative;
-  z-index: 2;
 }
 
 .brands__header {
@@ -18,93 +12,121 @@
   font-size: var(--fs-xl);
 }
 
-/* One large card per row, stacked down the page. */
-.brands-container {
+.brands-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-  max-width: 1100px;
+  gap: var(--space-xl);
+  max-width: 1200px;
   margin-inline: auto;
 }
 
-.brand-item {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 80vh;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition), transform var(--transition);
-  isolation: isolate;
-  cursor: pointer;
+/* Wide screens: image on one side, name and description on the other,
+   alternating every row. The image is the link to the brand's site. */
+.brand {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
 }
 
-.brand-item img {
+.brand:nth-child(even) .brand__media {
+  order: 2;
+}
+
+.brand__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--brand-tint);
+}
+
+.brand__media img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition), opacity var(--transition);
+  transition: transform var(--transition);
 }
 
-.brand-item:hover {
-  box-shadow: var(--shadow);
-  transform: translateY(-3px);
-}
-
-.brand-item:hover img {
+a.brand__media:hover img {
   transform: scale(1.03);
 }
 
-/* Fallback: big letter fills the rectangle when the image can't load */
-.brand-item.img-fallback {
+a.brand__media:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--focus);
+}
+
+/* Fallback: big letter fills the image area when the image can't load */
+.brand__media.img-fallback {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--brand-tint);
 }
 
-.brand-item.img-fallback::before {
+.brand__media.img-fallback::before {
   content: attr(data-fallback);
   font-family: var(--font-display);
-  font-size: clamp(8rem, 24vw, 18rem);
-  color: var(--brand-ink);
+  font-size: clamp(8rem, 20vw, 16rem);
   line-height: 1;
+  color: var(--brand-ink);
 }
 
-.brand-item__overlay {
-  position: absolute;
-  inset: auto 0 0 0;
-  z-index: 2;
-  padding: var(--space-sm) var(--space-md);
-  background: var(--brand-ink);
-  transform: translateY(10%);
-  opacity: 0;
-  transition: opacity var(--transition), transform var(--transition);
-}
-
-.brand-item:hover .brand-item__overlay {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.brand-item__overlay h3 {
+.brand__info h3 {
   font-size: var(--fs-lg);
-  color: #ffffff;
+  color: var(--text);
 }
 
-.brand-item__overlay p {
-  margin: 0.4rem 0 0;
-  font-size: var(--fs-sm);
-  color: #ffffffd9;
+.brand__tag {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brand-text);
 }
-@media (max-width: 640px) {
-  .brand-item {
+
+.brand__desc {
+  margin: var(--space-sm) 0 0;
+  max-width: 34rem;
+  color: var(--text-muted);
+}
+
+/* Narrow screens: no room for two columns, so the name and tag sit on
+   a solid band over the bottom of the image, always visible. */
+@media (max-width: 800px) {
+  .brands-list {
+    gap: var(--space-md);
+  }
+
+  .brand {
+    position: relative;
+    display: block;
+  }
+
+  .brand__media {
     aspect-ratio: 4 / 5;
+  }
+
+  .brand__info {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--brand-ink);
+    pointer-events: none;
+  }
+
+  .brand__info h3 {
+    color: #ffffff;
+  }
+
+  .brand__tag {
+    color: #ffffffd9;
+  }
+
+  .brand__desc {
+    display: none;
   }
 }
