@@ -42,10 +42,10 @@
   box-shadow: 0 0 0 3px var(--focus);
 }
 
-/* Second position: between the hero and Check Out, lifted closer to
-   the buttons above it. */
+/* Second position: between the hero and Check Out. The hero gets
+   shorter (see hero.css) so the logo, the buttons and the strip all move
+   up together and Check Out still shows at the bottom of the screen. */
 .partners--top {
-  margin-top: calc(-1 * var(--space-sm));
   padding-top: 0;
   padding-bottom: var(--space-sm);
 }

@@ -23,6 +23,7 @@
     if (position === "top") brands.before(partners);
     else brands.after(partners);
     partners.classList.toggle("partners--top", position === "top");
+    document.body.classList.toggle("partners-on-top", position === "top");
 
     const toggle = partners.querySelector("[data-partners-toggle]");
     if (toggle) {
