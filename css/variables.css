@@ -47,7 +47,7 @@
   --max-width: 1400px;
   --radius-sm: 6px;
   --radius: 12px;
-  --radius-pill: 999px;
+  --radius-control: 8px;    /* buttons */
   --shadow-sm: 0 1px 2px #0b2b2614;
   --shadow: 0 8px 24px #0b2b261a;
 

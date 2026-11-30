@@ -19,12 +19,6 @@
   font-size: var(--fs-xl);
 }
 
-.brands__header p {
-  color: var(--text-muted);
-  max-width: 560px;
-  margin: var(--space-xs) auto 0;
-}
-
 .brands-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
@@ -85,8 +79,8 @@
   position: absolute;
   inset: auto 0 0 0;
   z-index: 2;
-  padding: var(--space-md);
-  background: linear-gradient(0deg, #0b2b26e6 0%, transparent 100%);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--brand-ink);
   transform: translateY(10%);
   opacity: 0;
   transition: opacity var(--transition), transform var(--transition);

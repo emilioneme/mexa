@@ -48,17 +48,6 @@ h1, h2, h3, h4 {
   padding-inline: clamp(1.5rem, 5vw, 4rem);
 }
 
-.eyebrow {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--brand-text);
-  margin-bottom: var(--space-sm);
-}
-
 /* Buttons — see the Button component in the MEXAM Design System */
 .btn {
   display: inline-flex;
@@ -68,7 +57,7 @@ h1, h2, h3, h4 {
   height: 48px;
   padding: 0 1.75rem;
   border: 1.5px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: var(--fs-sm);
