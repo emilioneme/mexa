@@ -18,6 +18,42 @@
   color: var(--text-muted);
 }
 
+/* The title doubles as the switch for the position test
+   (js/components/partners-position.js). */
+.partners__toggle {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.partners__toggle:hover {
+  color: var(--text);
+}
+
+.partners__toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+/* Second position: between the hero and Check Out, lifted closer to
+   the buttons above it. */
+.partners--top {
+  margin-top: calc(-1 * var(--space-sm));
+  padding-top: 0;
+  padding-bottom: var(--space-sm);
+}
+
+.partners--top .partners__label {
+  margin-bottom: var(--space-xs);
+}
+
 .partners__marquee {
   position: relative;
   width: 100%;
