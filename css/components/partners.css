@@ -58,6 +58,13 @@
   padding: var(--space-md) 0 var(--space-sm);
 }
 
+/* Fourth position: under the Check Out title and arrow, right before
+   the first brand band. */
+.partners--arrow {
+  padding: 0 0 var(--space-lg);
+  margin-top: calc(-1 * var(--space-md));
+}
+
 .partners--top .partners__label {
   margin-bottom: var(--space-xs);
 }

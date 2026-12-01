@@ -11,6 +11,51 @@
   font-size: var(--fs-xl);
 }
 
+/* Down arrow under the title. The tail shrinks down into the head, then
+   fades back in at full length and repeats. */
+.brands__arrow {
+  display: block;
+  margin: var(--space-sm) auto 0;
+  overflow: visible;
+}
+
+.brands__arrow-tail,
+.brands__arrow-head {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brands__arrow-tail {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: arrow-tail 2.2s var(--ease) infinite;
+}
+
+.brands__arrow-head {
+  animation: arrow-head 2.2s var(--ease) infinite;
+}
+
+@keyframes arrow-tail {
+  0%, 10% { transform: scaleY(1); opacity: 1; }
+  70% { transform: scaleY(0); opacity: 1; }
+  71% { transform: scaleY(1); opacity: 0; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes arrow-head {
+  0%, 10% { transform: translateY(0); }
+  70% { transform: translateY(4px); }
+  100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands__arrow-tail,
+  .brands__arrow-head { animation: none; }
+}
+
 /* Each brand is a full-width band painted in that brand's own colors
    (set per brand in js/data/brands.data.js). */
 .brand {
