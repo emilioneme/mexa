@@ -23,9 +23,54 @@
   margin: 0 auto var(--space-sm);
 }
 
+/* The symbol is a button: by default only the symbol shows, and a
+   click slides the name in under it (and out again). */
+.hero__mark-btn {
+  display: block;
+  margin: 0 auto;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.hero__mark-btn:hover {
+  transform: scale(1.03);
+}
+
+.hero__mark-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 6px var(--focus);
+}
+
+.hero__mark-btn .hero__mark {
+  margin-bottom: 0;
+}
+
 .hero__brand {
-  margin: 0 0 var(--space-md);
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin: 0;
   line-height: 0;
+  transition: grid-template-rows 0.5s var(--ease), opacity 0.4s var(--ease), margin 0.5s var(--ease);
+}
+
+.hero__brand-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hero--name-shown .hero__brand {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin: var(--space-sm) 0 0;
+}
+
+.hero__actions {
+  margin-top: var(--space-md);
 }
 
 .hero__wordmark {
@@ -48,10 +93,10 @@
   padding-bottom: var(--space-md);
 }
 
-.partners-on-top .hero__mark {
-  margin-bottom: var(--space-xs);
+.partners-on-top .hero--name-shown .hero__brand {
+  margin-top: var(--space-xs);
 }
 
-.partners-on-top .hero__brand {
-  margin-bottom: var(--space-sm);
+.partners-on-top .hero__actions {
+  margin-top: var(--space-sm);
 }

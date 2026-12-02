@@ -22,6 +22,19 @@
     document.dispatchEvent(new CustomEvent("mexa:components-loaded"));
   }
 
+  // Hero: only the logo symbol shows at first; clicking it shows the name.
+  function initHeroName() {
+    const hero = document.querySelector(".hero");
+    const toggle = document.querySelector("[data-hero-name-toggle]");
+    if (!hero || !toggle) return;
+
+    toggle.addEventListener("click", () => {
+      const shown = hero.classList.toggle("hero--name-shown");
+      toggle.setAttribute("aria-expanded", String(shown));
+      toggle.setAttribute("aria-label", shown ? "Hide the name MEXAM" : "Show the name MEXAM");
+    });
+  }
+
   function initHeader() {
     const header = document.querySelector(".site-header");
     const toggle = document.querySelector(".nav-toggle");
@@ -93,6 +106,7 @@
 
   document.addEventListener("mexa:components-loaded", () => {
     initHeader();
+    initHeroName();
     initReveal();
     applyImageFallbacks();
   });
