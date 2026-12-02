@@ -2,20 +2,18 @@
 // Partners strip to the next of three spots so they can be compared:
 //   "footer" (default): directly above the footer
 //   "top": between the hero and the Check Out section, hero moved up
-//   "legal": inside the footer, just above the "All rights reserved" line
 //   "arrow": under the Check Out title and its arrow, before the brand bands
 // The choice is remembered in localStorage and can be shared with
-// ?partners=footer, ?partners=top, ?partners=legal or ?partners=arrow.
+// ?partners=footer, ?partners=top or ?partners=arrow.
 // To remove the test, delete this script and its tag in index.html, and
 // turn the title back into plain text in components/partners.html.
 
 (function () {
   const STORAGE_KEY = "mexam-partners-position";
-  const POSITIONS = ["footer", "top", "legal", "arrow"];
+  const POSITIONS = ["footer", "top", "arrow"];
   const NEXT_LABEL = {
     footer: "Move partners under the logo",
-    top: "Move partners into the footer",
-    legal: "Move partners under the Check Out arrow",
+    top: "Move partners under the Check Out arrow",
     arrow: "Move partners above the footer",
   };
 
@@ -28,14 +26,11 @@
     const brands = document.querySelector(".brands");
     if (!partners || !brands) return;
 
-    const legalLine = document.querySelector(".site-footer__bottom");
     const brandsHeader = brands.querySelector(".brands__header");
     if (position === "top") brands.before(partners);
-    else if (position === "legal" && legalLine) legalLine.before(partners);
     else if (position === "arrow" && brandsHeader) brandsHeader.after(partners);
     else brands.after(partners);
     partners.classList.toggle("partners--top", position === "top");
-    partners.classList.toggle("partners--legal", position === "legal");
     partners.classList.toggle("partners--arrow", position === "arrow");
     document.body.classList.toggle("partners-on-top", position === "top");
 

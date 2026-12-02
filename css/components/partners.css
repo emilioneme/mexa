@@ -50,15 +50,7 @@
   padding-bottom: var(--space-sm);
 }
 
-/* Third position: inside the footer, between the link columns and the
-   "All rights reserved" line. It breaks out of the footer's container so
-   the carousel still runs edge to edge. */
-.partners--legal {
-  margin-inline: calc(50% - 50vw);
-  padding: var(--space-md) 0 var(--space-sm);
-}
-
-/* Fourth position: under the Check Out title and arrow, right before
+/* Third position: under the Check Out title and arrow, right before
    the first brand band. */
 .partners--arrow {
   padding: 0 0 var(--space-lg);
