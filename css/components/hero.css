@@ -17,8 +17,10 @@
   max-width: 900px;
 }
 
+/* 3x the earlier size (max 15rem → 45rem), capped so the symbol and
+   the buttons under it still fit on one screen. */
 .hero__mark {
-  width: clamp(8rem, 20vw, 15rem);
+  width: min(45rem, 80vw, 60svh);
   height: auto;
   margin: 0 auto var(--space-sm);
 }
