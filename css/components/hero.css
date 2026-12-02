@@ -92,7 +92,7 @@
 .partners-on-top .hero {
   min-height: 0;
   padding-top: 5.5rem;
-  padding-bottom: var(--space-md);
+  padding-bottom: var(--space-lg); /* same gap as partners → Check Out */
 }
 
 .partners-on-top .hero--name-shown .hero__brand {

@@ -47,7 +47,7 @@
    up together and Check Out still shows at the bottom of the screen. */
 .partners--top {
   padding-top: 0;
-  padding-bottom: var(--space-sm);
+  padding-bottom: 0;
 }
 
 /* Third position: under the Check Out title and arrow, right before
