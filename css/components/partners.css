@@ -2,7 +2,7 @@
    read as one block. Small title above the logos. */
 .partners {
   color: var(--text);
-  padding: var(--space-lg) 0 0;
+  padding: var(--space-lg) 0 var(--space-md);
   overflow: hidden;
 }
 
@@ -16,49 +16,6 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--text-muted);
-}
-
-/* The title doubles as the switch for the position test
-   (js/components/partners-position.js). */
-.partners__toggle {
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  padding: 0.25rem 0.5rem;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: color var(--transition);
-}
-
-.partners__toggle:hover {
-  color: var(--text);
-}
-
-.partners__toggle:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--focus);
-}
-
-/* Second position: between the hero and Check Out. The hero gets
-   shorter (see hero.css) so the logo, the buttons and the strip all move
-   up together and Check Out still shows at the bottom of the screen. */
-.partners--top {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-/* Third position: under the Check Out title and arrow, right before
-   the first brand band. */
-.partners--arrow {
-  padding: 0 0 var(--space-lg);
-  margin-top: calc(-1 * var(--space-md));
-}
-
-.partners--top .partners__label {
-  margin-bottom: var(--space-xs);
 }
 
 .partners__marquee {
