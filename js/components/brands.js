@@ -26,7 +26,7 @@
       ].filter(Boolean).join("; ");
       return `
         <article class="brand" style="${style}">
-          <div class="container brand__inner">
+          <div class="brand__inner">
             <${tag} class="brand__media" data-fallback-letter="${initial}" ${linkAttrs} aria-label="${brand.name}">
               <img src="${image}" alt="" />
             </${tag}>
