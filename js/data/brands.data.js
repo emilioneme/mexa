@@ -30,16 +30,6 @@ window.MEXA_BRANDS = [
     colors: { bg: "#e0e8d9", text: "#303b2a", accent: "#4a6340", media: "#ffffff" },
   },
   {
-    name: "Finca la Isla",
-    tag: "Sustainable Goods",
-    description: "Organic products from Finca la Isla in Mexico, brought to British and European shelves. Placeholder text: replace with the real brand story.",
-    image: "assets/brands/finca-la-isla.png",
-    website: "https://fincalaisla.com.mx/",
-    fit: "cover",
-    // Ochre, cream and yellow from the Finca la Isla pattern
-    colors: { bg: "#7f5719", text: "#fbf3e2", accent: "#f8e3a8" },
-  },
-  {
     name: "Origin Vanilla",
     tag: "Pure Vanilla Products",
     description: "Pure Mexican vanilla for home bakers and kitchens across the UK. Placeholder text: replace with the real brand story.",
