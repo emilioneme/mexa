@@ -70,21 +70,17 @@
   padding: var(--window-pad);
 }
 
-/* Each brand band is 75% of the screen tall. The image is a large "window" onto the
-   brand's website, edge to edge apart from a thin margin, with the name
-   and description in a narrower column beside it. Sides alternate every
-   band. The image is the link to the brand's site. */
+/* Each brand band is 75% of the screen tall. The image keeps its own
+   proportions: its frame is as tall as the band allows, but never wider
+   than about two thirds of the band, and it grows and shrinks with the
+   band. The name and description take the rest of the width. Sides
+   alternate every band. The image is the link to the brand's site. */
 .brand__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
+  --inner-h: max(24rem, calc(var(--band-h) - 2 * var(--window-pad)));
+  display: flex;
   align-items: center;
-  height: calc(var(--band-h) - 2 * var(--window-pad));
-  min-height: 24rem;
-}
-
-.brand:nth-child(even) .brand__inner {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  height: var(--inner-h);
 }
 
 .brand:nth-child(even) .brand__media {
@@ -92,13 +88,18 @@
 }
 
 .brand__info {
+  flex: 1 1 0;
+  min-width: 0;
   padding-inline: clamp(0.5rem, 2vw, 2rem);
 }
 
 .brand__media {
+  --ratio: 4 / 3;
   position: relative;
   display: block;
-  height: 100%;
+  flex: none;
+  width: min(65%, var(--inner-h) * var(--ratio));
+  aspect-ratio: var(--ratio);
   overflow: hidden;
   border-radius: 2px;
   background: var(--row-media, color-mix(in srgb, var(--row-text) 12%, var(--row-bg)));
@@ -111,14 +112,6 @@
   height: 100%;
   object-fit: cover;
   transition: transform var(--transition);
-}
-
-/* Images whose shape doesn't match the window (square packshots, logos,
-   tall screenshots) are shown whole, centred on the media backdrop. */
-.brand__media[data-fit="contain"] img,
-.brand__media--contain img {
-  object-fit: contain;
-  padding: clamp(1rem, 4%, 3rem);
 }
 
 a.brand__media:hover img {
@@ -177,10 +170,9 @@ a.brand__media:focus-visible {
 /* Narrow screens: the image fills the band and the name and tag sit
    under it, inside the same band. */
 @media (max-width: 800px) {
-  .brand__inner,
-  .brand:nth-child(even) .brand__inner {
-    display: flex;
+  .brand__inner {
     flex-direction: column;
+    justify-content: center;
     align-items: stretch;
     gap: var(--space-sm);
   }
@@ -189,10 +181,15 @@ a.brand__media:focus-visible {
     order: 0;
   }
 
+  /* Full width, unless the image is tall: then it is limited by the
+     height left over for it and centred. */
   .brand__media {
-    flex: 1 1 auto;
-    height: auto;
-    min-height: 0;
+    width: min(100%, (var(--inner-h) - 8rem) * var(--ratio));
+    align-self: center;
+  }
+
+  .brand__info {
+    flex: none;
   }
 
   .brand__info {
