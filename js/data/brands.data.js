@@ -11,9 +11,11 @@
 //   media  — optional backdrop behind the image (e.g. "#ffffff" for a
 //            product shot on white)
 // `logo` is optional: when set, the brand's logo replaces the text name.
-// Images keep their own proportions: the frame takes the image's shape and
-// scales with the band (as tall as the band allows, never wider than about
-// two thirds of it). Any size or shape of image works.
+// `fit` controls how the image fills its window:
+//   "cover"   — crop to fill (photos, screenshots)
+//   "contain" — show the whole image on the media backdrop (packshots, logos)
+//   omitted   — decide from the image's shape: if it is much taller or
+//               wider than the window it is shown whole, otherwise cropped
 
 window.MEXA_BRANDS = [
   {
@@ -23,6 +25,7 @@ window.MEXA_BRANDS = [
     image: "assets/brands/ecomoist-product.webp",
     logo: "assets/brands/ecomoist-logo.webp",
     website: "https://ecomoist.online/",
+    fit: "contain",
     // Sage, leaf green and forest from the Ecomoist logo and bottle
     colors: { bg: "#e0e8d9", text: "#303b2a", accent: "#4a6340", media: "#ffffff" },
   },
@@ -32,6 +35,7 @@ window.MEXA_BRANDS = [
     description: "Organic products from Finca la Isla in Mexico, brought to British and European shelves. Placeholder text: replace with the real brand story.",
     image: "assets/brands/finca-la-isla.png",
     website: "https://fincalaisla.com.mx/",
+    fit: "cover",
     // Ochre, cream and yellow from the Finca la Isla pattern
     colors: { bg: "#7f5719", text: "#fbf3e2", accent: "#f8e3a8" },
   },

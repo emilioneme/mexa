@@ -25,13 +25,14 @@
         c.accent && `--row-accent: ${c.accent}`,
         c.media && `--row-media: ${c.media}`,
       ].filter(Boolean).join("; ");
+      const fit = brand.fit === "cover" || brand.fit === "contain" ? brand.fit : "auto";
       const name = brand.logo
         ? `<img class="brand__logo" src="${brand.logo}" alt="${brand.name}" />`
         : brand.name;
       return `
         <article class="brand" style="${style}">
           <div class="brand__inner">
-            <${tag} class="brand__media" data-fallback-letter="${initial}" ${linkAttrs} aria-label="${brand.name}">
+            <${tag} class="brand__media" data-fit="${fit}" data-fallback-letter="${initial}" ${linkAttrs} aria-label="${brand.name}">
               <img src="${image}" alt="" />
             </${tag}>
             <div class="brand__info">
@@ -44,24 +45,37 @@
     }).join("");
   }
 
-  // The image frame takes the image's own proportions (--ratio), so the
-  // picture is never cropped or letterboxed; CSS scales it with the band.
-  function setRatio(img) {
-    if (!img.naturalWidth) return;
-    img.parentElement.style.setProperty("--ratio", img.naturalWidth / img.naturalHeight);
+  // fit "auto": once the image loads, show it whole when its shape is far
+  // from the window's (a square packshot in a wide band, a tall phone
+  // screenshot), and crop it to fill when the shapes are close.
+  const AUTO_FIT_LIMIT = 1.35;
+
+  function applyAutoFit(media) {
+    const img = media.querySelector("img");
+    if (!img || !img.naturalWidth || !media.clientHeight) return;
+    const imgRatio = img.naturalWidth / img.naturalHeight;
+    const boxRatio = media.clientWidth / media.clientHeight;
+    const off = Math.max(imgRatio / boxRatio, boxRatio / imgRatio);
+    media.classList.toggle("brand__media--contain", off > AUTO_FIT_LIMIT);
   }
 
-  function initRatios(container) {
-    container.querySelectorAll(".brand__media img").forEach((img) => {
-      if (img.complete) setRatio(img);
-      else img.addEventListener("load", () => setRatio(img), { once: true });
+  function initAutoFit(container) {
+    const auto = [...container.querySelectorAll('.brand__media[data-fit="auto"]')];
+    auto.forEach((media) => {
+      const img = media.querySelector("img");
+      if (img.complete) applyAutoFit(media);
+      else img.addEventListener("load", () => applyAutoFit(media), { once: true });
     });
+    if (auto.length && "ResizeObserver" in window) {
+      const ro = new ResizeObserver((entries) => entries.forEach((e) => applyAutoFit(e.target)));
+      auto.forEach((media) => ro.observe(media));
+    }
   }
 
   function init() {
     const container = document.querySelector("[data-brands-grid]");
     buildGrid(container);
-    if (container) initRatios(container);
+    if (container) initAutoFit(container);
     window.dispatchEvent(new CustomEvent("mexa:apply-fallbacks"));
   }
 
