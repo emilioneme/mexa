@@ -63,15 +63,14 @@
   --row-text: var(--text);
   --row-accent: var(--brand-text);
   --window-pad: 0.75rem;
-  --bar-h: 3.875rem; /* the fixed top bar once scrolled (~60px) */
+  /* 75% of the screen, so a whole band fits below the fixed top bar. */
+  --band-h: 75svh;
   background: var(--row-bg);
   color: var(--row-text);
-  /* The window starts just under the fixed top bar, so when a band is
-     lined up with the top of the screen the whole window is visible. */
-  padding: calc(var(--bar-h) + var(--window-pad)) var(--window-pad) var(--window-pad);
+  padding: var(--window-pad);
 }
 
-/* Each brand fills one screen. The image is a large "window" onto the
+/* Each brand band is 75% of the screen tall. The image is a large "window" onto the
    brand's website, edge to edge apart from a thin margin, with the name
    and description in a narrower column beside it. Sides alternate every
    band. The image is the link to the brand's site. */
@@ -80,8 +79,8 @@
   grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 4rem);
   align-items: center;
-  height: calc(100svh - var(--bar-h) - 2 * var(--window-pad));
-  min-height: 28rem;
+  height: calc(var(--band-h) - 2 * var(--window-pad));
+  min-height: 24rem;
 }
 
 .brand:nth-child(even) .brand__inner {
@@ -159,8 +158,8 @@ a.brand__media:focus-visible {
   opacity: 0.88;
 }
 
-/* Narrow screens: the image fills the screen-tall band and the name and
-   tag sit under it, still inside the same screen. */
+/* Narrow screens: the image fills the band and the name and tag sit
+   under it, inside the same band. */
 @media (max-width: 800px) {
   .brand__inner,
   .brand:nth-child(even) .brand__inner {
