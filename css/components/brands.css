@@ -76,7 +76,7 @@
    band. The image is the link to the brand's site. */
 .brand__inner {
   display: grid;
-  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1.55fr);
   gap: clamp(1.5rem, 4vw, 4rem);
   align-items: center;
   height: calc(var(--band-h) - 2 * var(--window-pad));
@@ -84,7 +84,7 @@
 }
 
 .brand:nth-child(even) .brand__inner {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.65fr);
 }
 
 .brand:nth-child(even) .brand__media {
